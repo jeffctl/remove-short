@@ -1,0 +1,35 @@
+/* Any link to a Short. A Short in a container with no rule below yet
+   leaves a gap, never a Short. */
+a[href*="/shorts/"] {
+  display: none !important;
+}
+
+/* Containers that hold only Shorts, collapsed so no gap or title stays. */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+ytd-rich-shelf-renderer:has(a[href*="/shorts/"]),
+ytd-rich-section-renderer:has(a[href*="/shorts/"]),
+grid-shelf-view-model:has(a[href*="/shorts/"]),
+ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+ytd-rich-grid-group:has(a[href*="/shorts/"]),
+ytd-video-renderer:has(a[href*="/shorts/"]),
+ytd-grid-video-renderer:has(a[href*="/shorts/"]),
+ytd-compact-video-renderer:has(a[href*="/shorts/"]),
+yt-lockup-view-model:has(a[href*="/shorts/"]),
+ytd-notification-renderer:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+/* Navigation: guide entry, mini guide entry, channel tab. */
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"], a[aria-label="Shorts"]),
+yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* The Shorts player, for the moment between an in-page navigation and
+   the redirect in shorts.js. */
+ytd-shorts {
+  display: none !important;
+}
